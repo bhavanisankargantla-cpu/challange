@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thurakalapudi Food Order Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #e74c3c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item h4 {
+      margin: 0;
+    }
+
+    .menu-item button {
+      padding: 6px 12px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .menu-item button:hover {
+      background-color: #2ecc71;
+    }
+
+    .cart {
+      margin-top: 30px;
+    }
+
+    .cart-item {
+      margin-bottom: 10px;
+    }
+
+    .place-order {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .place-order:hover {
+      background-color: #2980b9;
+    }
+
+    .order-confirmation {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #2ecc71;
+      color: white;
+      border-radius: 5px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Thurakalapudi Online Food Order</h1>
+    <p>Fresh meals delivered to Thurakalapudi</p>
+  </header>
+
+  <div class="container">
+    <h2>Menu</h2>
+
+    <div class="menu-item">
+      <h4>Veg Biryani</h4>
+      <span>₹120</span>
+      <button onclick="addToCart('Veg Biryani', 120)">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h4>Chicken Curry with Rice</h4>
+      <span>₹180</span>
+      <button onclick="addToCart('Chicken Curry with Rice', 180)">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h4>Paneer Butter Masala</h4>
+      <span>₹150</span>
+      <button onclick="addToCart('Paneer Butter Masala', 150)">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h4>Masala Dosa</h4>
+      <span>₹60</span>
+      <button onclick="addToCart('Masala Dosa', 60)">Add to Cart</button>
+    </div>
+
+    <div class="menu-item">
+      <h4>Soft Drinks</h4>
+      <span>₹40</span>
+      <button onclick="addToCart('Soft Drink', 40)">Add to Cart</button>
+    </div>
+
+    <div class="cart">
+      <h3>Cart</h3>
+      <div id="cart-items">
+        No items added yet.
+      </div>
+      <h4>Total: ₹<span id="total">0</span></h4>
+      <button class="place-order" onclick="placeOrder()">Place Order</button>
+      <div class="order-confirmation" id="order-confirmation">
+        ✅ Your order has been placed! Food will be delivered to <strong>Thurakalapudi</strong>.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Thurakalapudi Food Services
+  </footer>
+
+  <script>
+    let cart = [];
+    const cartItemsDiv = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total');
+    const confirmationDiv = document.getElementById('order-confirmation');
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = 'No items added yet.';
+        totalSpan.textContent = '0';
+        return;
+      }
+
+      cartItemsDiv.innerHTML = '';
+      let total = 0;
+      cart.forEach((entry, index) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `${entry.item} - ₹${entry.price} <button onclick="removeFromCart(${index})" style="margin-left:10px; background:red;">Remove</button>`;
+        cartItemsDiv.appendChild(div);
+        total += entry.price;
+      });
+
+      totalSpan.textContent = total;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Cart is empty! Please add items before placing an order.");
+        return;
+      }
+
+      confirmationDiv.style.display = 'block';
+      cart = [];
+      updateCart();
+
+      // Optional: Here you could call a backend API to send the order
+    }
+  </script>
+
+</body>
+</html>
